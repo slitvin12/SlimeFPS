@@ -1,74 +1,83 @@
-# SlimeFPS для Slime Rancher 2
+<p align="center">
+  <a href="https://slitvin12.github.io/SlimeFPS/"><img src="docs/media/banner.webp" width="100%" alt="SlimeFPS 1.2.0 — нативный HDRP DLSS/FSR 2, отключение 12 проходов RenderGraph и телеметрия 1% Low для Slime Rancher 2"></a>
+</p>
 
-Оптимизация графики и счётчик FPS как отдельный мод на **MelonLoader**. Собран из того же исходного кода, что и [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit), и работает **без него**.
+<p align="center">
+  <a href="https://github.com/slitvin12/SlimeFPS/releases/download/v1.2.0/SlimeFPS-1.2.0.zip"><img src="docs/media/btn-download.png" width="32%" alt="Скачать SlimeFPS v1.2.0"></a>
+  <a href="docs/MANUAL.md"><img src="docs/media/btn-manual.png" width="30%" alt="Открыть полное руководство"></a>
+  <a href="https://slitvin12.github.io/SlimeFPS/"><img src="docs/media/btn-site.png" width="31%" alt="Открыть веб-страницу мода"></a>
+</p>
 
-> *English:* SlimeFPS is a standalone MelonLoader deep graphics-optimization mod for Slime Rancher 2 (Unity 6 HDRP): native **NVIDIA DLSS / DLAA**, **AMD FSR 2 / Native AA**, and **TAAU** upscaling (HUD stays 100% native sharp), **FG Clean Frames** companion mode for Smooth Motion / AFMF 2 / Lossless Scaling, **12-pass HDRP RenderGraph `FrameSettings`** culling, distant ranch/actor & lighting relief, **Adaptive FPS Target** (`60 / 90 / 120 / 144 FPS`), **1% Low Telemetry HUD**, texture quality/streaming, LOD/decor/shadow controls, two one-click presets (**Balanced** / **Maximum FPS**), and full restoration (**Restore All**). Settings open with **F8** (`1180×720` window with compact `?` hints). Built from the same source as Creator Toolkit without requiring it; when both are installed, Creator Toolkit hands off automatically with zero duplicate counters or hook conflicts.
+<p align="center">
+  <strong>Ускорь Slime Rancher 2 без читов и лишних модов: нативный DLSS / FSR 2, 12 проходов HDRP и Авто-FPS. Меню по F8.</strong><br>
+  <a href="#установка">Установка</a> · <a href="https://github.com/slitvin12/SlimeFPS/releases/tag/v1.2.0">Релиз 1.2.0</a> · <a href="docs/MANUAL.md">Полное руководство</a> · <a href="https://slitvin12.github.io/SlimeFPS/?lang=en" lang="en">English</a>
+</p>
 
-**Автор:** [slitvin12](https://github.com/slitvin12) · **Версия:** 1.2.0 · Неофициальный фанатский мод, не связан с Monomi Park.
+## Глубокая оптимизация HDRP в одном окне
 
-## Требования
+Загрузи сохранение и нажми **F8** в игре (клавишу можно сменить в шапке окна или в `hotkey.cfg`) — откроется компактная панель на **9 языках** (`RU`, `EN`, `FR`, `DE`, `ES`, `ZH`, `JA`, `KO`, `PT`), которая сама подстраивается под язык игры и ОС. Мод собран из того же кода, что и [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit), но работает **полностью самостоятельно** и не содержит игровых читов.
 
-- Slime Rancher 2 **1.3.0** (Windows).
-- [MelonLoader](https://github.com/LavaGang/MelonLoader) **0.7.x** (проверено на 0.7.3).
+<p align="center">
+  <a href="https://slitvin12.github.io/SlimeFPS/#features"><img src="docs/media/showcase-upscale.webp" width="49%" alt="Окно SlimeFPS по F8: нативный HDRP-апскейл DLSS, DLAA, FSR 2 и TAAU"></a>
+  <a href="https://slitvin12.github.io/SlimeFPS/#features"><img src="docs/media/showcase-culling.webp" width="49%" alt="Вкладка Сцена / HDRP: 12 проходов RenderGraph и разгрузка ранчо"></a>
+</p>
+
+Масштабируй только 3D-камеру при **100% чётком интерфейсе**, отключай тяжёлые проходы **Unity 6 HDRP RenderGraph**, разгружай переполненные загоны и следи за реальной плавностью по **1% Low HUD**. В замерах в Сером Лабиринте (`1080p`, без лимита кадров): **81.9 → 105.9 FPS (+29.3%)** на «Сбалансированном» и **128.7 FPS (+57.1%, 1% Low +48.3%)** на «Максимум FPS».
+
+## Главные возможности
+
+| Модуль | Что умеет | Где найти в меню |
+| :--- | :--- | :--- |
+| <img src="docs/media/icon-upscale.webp" width="40" alt="" align="absmiddle"> **DLSS / FSR 2 / TAAU апскейл** | Нативные **NVIDIA DLSS / DLAA**, **AMD FSR 2 / Native AA**, **STP** и **TAAU** (`50–100%` + резкость) при 100% чётком UI, честная диагностика GPU и режим **Чистые кадры FG** для Smooth Motion / AFMF 2 / Lossless Scaling. | **F8 → Апскейл** |
+| <img src="docs/media/icon-hdrp.webp" width="40" alt="" align="absmiddle"> **12 проходов RenderGraph** | Обратимое отключение 12 тяжёлых проходов камеры HDRP `FrameSettings` (`SSR`, `SSAO`, `SSGI`, `Contact Shadows`, `Volumetrics`, облака, декали, `Bloom` и др.), объёмный туман, каскады теней и тени травы. | **F8 → Сцена / HDRP** |
+| <img src="docs/media/icon-ranch.webp" width="40" alt="" align="absmiddle"> **Разгрузка ранчо и актёров** | Плавное замедление скининга и аниматоров вдали (`16–50 м`), сон и снятие теней с дальних плортов, фильтр частиц с защитой эффектов Варров и [Classic Slimes](https://github.com/slitvin12/ClassicSlimes). | **F8 → Сцена / HDRP** |
+| <img src="docs/media/icon-autofps.webp" width="40" alt="" align="absmiddle"> **Авто-FPS и HUD 1% Low** | Динамическая цель (`60 / 90 / 120 / 144 FPS`, тиры `T1–T4` с гистерезисом и адаптивным DRS) + нулево-аллокационная телеметрия на 240 кадров: **Avg FPS, 1% Low, P99/Max мс и Tier**. | **F8 → Авто-FPS** · шапка окна |
+| <img src="docs/media/icon-lang.webp" width="40" alt="" align="absmiddle"> **9 языков и кооператив** | 9 языков с CJK-типографикой, автоопределение локали ОС/регионов (`en-GB`, `zh-Hans`, [#1](https://github.com/slitvin12/SR2-CreatorToolkit/pull/1), спасибо `@Akiba275`), **кнопка смены языка в 1 клик** в шапке `F8` (`language.cfg`) и официальный SDK **Lycoreia** (≥30 FPS в фоне, защита чата и меню). | Шапка **F8** · **Runtime FPS** |
+
+[Посмотреть все возможности и замеры на сайте →](https://slitvin12.github.io/SlimeFPS/#features)
 
 ## Установка
 
-1. Установите MelonLoader в папку игры и один раз запустите игру.
-2. Скачайте `SlimeFPS.dll` со страницы [Releases](https://github.com/slitvin12/SlimeFPS/releases/latest).
-3. Положите файл в `<папка игры>\Mods\`.
-4. Загрузите сохранение и нажмите **F8** — откроются настройки графики. **Esc** закрывает окно. Клавишу можно переназначить кнопкой «изменить…» в шапке окна (удобно на ноутбуках); выбор хранится в `hotkey.cfg`.
+Нужны **Slime Rancher 2 1.3.0** для Windows и [MelonLoader 0.7+](https://github.com/LavaGang/MelonLoader/releases).
 
-   **Если F8 не нажимается и окно не открывается:** смените клавишу без окна — откройте блокнотом `<папка игры>\UserData\SlimeFPS\hotkey.cfg` (создаётся при первом запуске) и замените `menu.key=F8` на другую клавишу, например `menu.key=Home`, затем перезапустите игру. Подойдут имена клавиш Unity: `F2`–`F12`, буквы, цифры, `Home`, `End`, `PageUp`, `PageDown`, клавиши нумпада (`Keypad0`–`Keypad9`).
+1. Закрой игру и сделай резервную копию сохранений.
+2. Установи MelonLoader, один раз запусти игру и закрой её, чтобы появилась папка `Mods`.
+3. [Скачай SlimeFPS-1.2.0.zip](https://github.com/slitvin12/SlimeFPS/releases/download/v1.2.0/SlimeFPS-1.2.0.zip) (или отдельный `SlimeFPS.dll`) и положи `SlimeFPS.dll` прямо в `Slime Rancher 2\Mods`.
+4. Запусти игру, загрузи сейв и нажми **F8** (**Esc** закрывает окно).
 
-Язык интерфейса следует языку игры (9 языков игры: русский, английский, французский, немецкий, испанский, китайский, японский, корейский, португальский). Настройки хранятся в `<папка игры>\UserData\SlimeFPS\` (выбор счётчика FPS — в `capture.cfg`).
-
-## Возможности
-
-- **Нативный HDRP-апскейл (`Апскейл`).** Реальный **NVIDIA DLSS Super Resolution + DLAA**, **AMD FSR 2 + Native AA** и **TAAU** (`Native AA / Quality 67% / Balanced 58% / Perf 50% / Ultra / Свой 50–100%` + резкость). Масштабируется только 3D-камера — HUD, меню и шрифты остаются на 100% нативно чёткими. Встроенная честная диагностика железа (без фейковых тумблеров) и режим **FG Clean Frames** (отключает Motion Blur, DoF, Film Grain, хроматику и блики без просадки очереди кадров) для **NVIDIA Smooth Motion / AMD AFMF 2 / Lossless Scaling**.
-- **Глубокая разгрузка HDRP и ранчо (`Сцена / HDRP`).** 12 безопасных и на 100% обратимых переключателей проходов HDRP RenderGraph (`SSR`, `SSAO`, `SSGI`, `Contact Shadows`, `Светопропускание`, `Volumetrics`, `Объёмные облака`, `Decals`, `Искажения`, `PostFX Lite`, `Bloom`, `Reflection Probes`); плавная разгрузка дальних актёров (скининг, аниматоры, частицы с защитой эффектов тарров/Classic Slimes) и сон/тени дальних плортов; отключение объёмного тумана HDRP, лимит каскадов теней, тени дальних ламп и травы, послойное отсечение камеры, рельеф, AA и кости.
-- **Адаптивная цель FPS и телеметрия 1% Low (`Авто-FPS`).** Динамическая цель (`Выкл / 60 / 90 / 120 / 144 FPS`, уровни `T1–T4` с гистерезисом и опциональным адаптивным DRS, авто-пауза в меню/загрузках) + кольцевой буфер на 240 кадров без аллокаций: **Avg FPS, честный 1% Low, Avg/P99/Max мс и активный Tier** в шапке окна и компактном HUD.
-- **Классические вкладки графики.** «Текстуры», «Дальность», «Эффекты», «Runtime FPS» — всего **7 подвкладок** в расширенном окне `1180×720` с кнопкой компактных подсказок `?`.
-- **Пресеты и полный откат.** «Сбалансированный» — мягкая оптимизация, «Максимум FPS» — максимальная. «Восстановить всё» начисто возвращает исходные настройки игры.
-- **Счётчик FPS и плавная загрузка.** Базовый счётчик FPS + расширенный Telemetry HUD в выбранном углу экрана; единственный кооперативный Harmony-хук сохраняет бюджет плавной загрузки после быстрой загрузки сцен.
-
-Настройки графики временные: «Восстановить всё», смена сейва или выход из игры возвращают исходное состояние. Мод не содержит игровых читов и не меняет сохранения.
-
-## Новое в 1.2.0
-
-- **Нативный Unity 6 HDRP-апскейл (DLSS / DLAA / FSR 2 / TAAU):** реальный прирост GPU-производительности с сохранением нативной чёткости UI + честная проверка железа и режим **FG Clean Frames** для Smooth Motion / AFMF 2 / Lossless Scaling.
-- **12 проходов HDRP RenderGraph `FrameSettings` и разгрузка ранчо:** индивидуальное отключение дорогих GPU-проходов без ошибок RenderGraph, пошаговая разгрузка дальних слаймов/куриц/плортов без пер-кадровых `FindObjectsOfType`, объёмный туман, каскады теней, дальние лампы и тени травы.
-- **Адаптивная цель FPS и 1% Low Telemetry HUD:** автоматическое масштабирование нагрузки (`T1–T4`) + расширенный компактный оверлей телеметрии.
-- **Обновлённое окно F8 (`1180×720`) и кнопка `?`:** все 7 подвкладок и 9 языков без обрезаний текста, полная совместимость с **Creator Toolkit v0.10.0**.
-- **Замеры в живой игре** *(SR2 1.3.0 Unity 6 HDRP DX11, 1920×1080, Grey Labyrinth, без лимита FPS, 0 ошибок и 0 предупреждений Unity)*:
-  - Ванилла: **81.9 FPS** (`13.11 мс`, 1% Low `52.6`)
-  - **NVIDIA DLSS Quality (67%, 1288×724 → 1080p):** до **+19% FPS** в GPU-тяжёлых сценах; пиковые просадки (`Worst 1s`) снижены почти вдвое (`22.5 мс` вместо `40.1 мс`)
-  - **AMD FSR 2 Quality (67%):** **85.6–92.9 FPS** (до **+14.7%**)
-  - **12 проходов HDRP FrameSettings OFF:** **87.8–89.3 FPS** (**+9.0%**, `10.60 мс`)
-  - Пресет **«Сбалансированный»:** **105.9 FPS (+29.3%)**, `9.18 мс` (`-30.0%`), 1% Low `61`
-  - Пресет **«Максимум FPS»:** **128.7 FPS (+57.1%)**, `7.63 мс` (`-41.8%`), **1% Low 78 (+48.3%)**
-
-## Новое в 1.1.1
-
-- **Кооператив Lycoreia 2.0.0 / 2.1.0-rc4.** При активном ограничении FPS в фоне сетевая сессия держит минимум **30 FPS**, чтобы при сворачивании окна не проседал обмен сетевыми пакетами. Отслеживаются как новый `Lycoreia.Owned.Components.UI.ChatHud`, `InputGate`, так и оверлеи `LycoreiaMenu`, колесо кооп-доски `CoopWheel` и `WhatsNewPopup`: клавиша настроек (`F8`) не срабатывает и меню настроек не открывается поверх них.
-- **Совместимость со Starlight.** Настройки SlimeFPS автоматически закрываются при открытии меню/консоли Starlight и не перехватывают ввод.
-- **Совместимость с Classic Slimes (1.3.5+).** В фильтре оптимизации частиц защищены ауры, блики, огонь и глитч-частицы классических слаймов (а в самом Classic Slimes сканлайны защищены от размытия при низких мип-уровнях текстур).
-
-## Совместимость с другими модами
-
-Если рядом загружен [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit), он сам отключает свою оптимизацию и счётчик FPS и показывает заметку о передаче управления на странице оптимизации. Двух счётчиков не бывает. Без Creator Toolkit SlimeFPS работает полностью самостоятельно. Также проверена совместимость с **Lycoreia 2.x**, **Starlight**, **[Classic Slimes](https://github.com/slitvin12/ClassicSlimes)** и **[SlimeMap](https://github.com/slitvin12/SlimeMap)**.
-
-## Исходный код
-
-Разработка ведётся в монорепозитории [SR2-CreatorToolkit](https://github.com/slitvin12/SR2-CreatorToolkit): каталог `src/slimefps` (host-класс и окно настроек) линкует общий код `src/creator` без изменений. Сборка — из корня того репозитория после подготовки `refs/` и локального .NET SDK (инструкция в его README):
-
-```powershell
-.\_work\dotnet\dotnet.exe build src\slimefps\SlimeFPS.csproj -c Release
+```text
+Slime Rancher 2/
+└── Mods/
+    └── SlimeFPS.dll
 ```
 
-## Проверено
+<details>
+<summary><b>Как проверить, что мод загрузился (и как сменить F8 на ноутбуке)?</b></summary>
 
-Сборка: 0 предупреждений / 0 ошибок (`net6.0`). Офлайн-проверки: **5 200 PASS** (`CreatorToolkit.Tests`) + **1 044 PASS** (`FpsDeepPolicyTests` и регрессия оптимизации) + **20 PASS** (`immutable-gate`). Живая проверка в SR2 1.3.0: автономный `SlimeFPS v1.2.0` (`F8`, `hooks=1`), совместная работа с `Creator Toolkit v0.10.0` + `Lycoreia`, полный 8-режимный бенчмарк, визуальная проверка RU/EN/JA с `?` ВКЛ/ВЫКЛ и полный откат «Восстановить всё» — **0 ошибок, 0 исключений RenderGraph, 0 предупреждений Unity**.
+Открой `MelonLoader\Latest.log` и найди строку `SlimeFPS 1.2.0 initialized; optimization only, settings key F8, hooks=1.`. Клавишу можно сменить кнопкой **«изменить…»** в шапке окна или без запуска меню — открой `UserData\SlimeFPS\hotkey.cfg` и замени `menu.key=F8`, например, на `menu.key=Home`. Контрольные суммы лежат в [SHA256SUMS.txt](https://github.com/slitvin12/SlimeFPS/releases/download/v1.2.0/SHA256SUMS.txt).
 
-## Лицензия
+</details>
 
-Код мода распространяется по лицензии [MIT](LICENSE). Сторонние материалы под неё не подпадают (подробно — [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)): Slime Rancher 2, её названия и графика принадлежат Monomi Park; значки и часть меток взяты с Fandom-вики ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
+<details>
+<summary><b>Как работает с Creator Toolkit, Lycoreia 2.2.0-rc1, SlimeMap и Classic Slimes?</b></summary>
+
+- **[Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit):** при совместной установке сам определяет `SlimeFPS.dll` и автоматически уступает ему оптимизацию и счётчик FPS — никаких дублей и конфликтов хуков.
+- **Lycoreia `2.0 / 2.1.0-rc4 / 2.2.0-rc1` (кооп):** работает через официальный SDK v1 (без зависимости от `Lycoreia.dll`), удерживает минимум **30 FPS** в фоне в сетевой сессии и не открывает окно по `F8` поверх `ChatHud`, `InputGate`, `LycoreiaMenu`, `CoopWheel` и `WhatsNewPopup`.
+- **[Classic Slimes](https://github.com/slitvin12/ClassicSlimes) и [SlimeMap](https://github.com/slitvin12/SlimeMap):** полная совместимость; фильтр частиц защищает ауры, огонь и глитч-эффекты классических слаймов, а `SlimeMap` спокойно работает рядом по `F7`.
+
+</details>
+
+<details>
+<summary><b>Меняет ли SlimeFPS сохранения?</b></summary>
+
+Нет. Все настройки графики **временные**: кнопка **«Восстановить всё»**, смена сейва или выход из игры полностью возвращают оригинальные параметры. Выбор клавиши, языка и счётчиков хранится отдельно в `UserData\SlimeFPS\` (`hotkey.cfg`, `language.cfg`, `capture.cfg`, `fps-telemetry.cfg`). Мод не содержит игровых читов.
+
+</details>
+
+## Документация
+
+[Все 7 подвкладок](docs/MANUAL.md#обзор-7-подвкладок-окна-f8) · [Нативный HDRP-апскейл](docs/MANUAL.md#1-нативный-hdrp-апскейл-апскейл) · [Замеры производительности](docs/MANUAL.md#замеры-производительности) · [Новое в 1.2.0](docs/MANUAL.md#новое-в-120) · [Сборка из исходников](docs/MANUAL.md#сборка-из-исходников) · [Сообщить об ошибке](https://github.com/slitvin12/SR2-CreatorToolkit/issues)
+
+---
+
+Автор мода — [slitvin12](https://github.com/slitvin12). Другие моды серии: [Creator Toolkit](https://github.com/slitvin12/SR2-CreatorToolkit) · [SlimeMap](https://github.com/slitvin12/SlimeMap) · [Classic Slimes](https://github.com/slitvin12/ClassicSlimes). SlimeFPS — бесплатный неофициальный фанатский мод под лицензией [MIT](LICENSE). Slime Rancher 2 и игровые материалы © Monomi Park. [Подробнее о материалах](THIRD-PARTY-NOTICES.md).
